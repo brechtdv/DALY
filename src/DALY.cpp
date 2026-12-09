@@ -146,7 +146,13 @@ vector<double> getSamples(double data[], int dist[], int strat[], int par, int o
 			{
 				for (int n=0; n<nGroups[thisStrat]; n++)
 				{
-					for (int x=0; x<(iterations*(10/nGroups[thisStrat])); x++) samples.push_back(thisData[n]);
+					int point = n;
+			    	// Use the stratification-specific index to retrieve the corresponding fixed input value.
+			    	// Sex stratification: Male = 0, Female = 5
+			    	if (thisStrat == 2)
+			      	point = n * 5;
+			  
+			   		for (int x=0; x<(iterations*(10/nGroups[thisStrat])); x++) samples.push_back(thisData[point]);
 				}
 			} break;
 
